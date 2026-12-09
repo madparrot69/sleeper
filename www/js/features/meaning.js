@@ -74,6 +74,77 @@ export const DREAM_SYMBOLS = {
   },
 };
 
+const SYMBOL_GENDER_NUANCE = {
+  falling: {
+    female: "Для жінок цей сон часто сигналізує про емоційне перевантаження або страх втратити підтримку близьких.",
+    male: "Для чоловіків падіння уві сні нерідко пов'язане з тиском відповідальності, кар'єрними викликами чи страхом втрати контролю.",
+  },
+  wing: {
+    female: "У жіночих снах політ зазвичай символізує легкість, творче натхнення та вихід за межі чужих очікувань.",
+    male: "У чоловічих снах політ частіше відображає амбіції, прагнення прориву та впевненість у власному курсі.",
+  },
+  house: {
+    female: "Для жінки дім уві сні тісно пов'язаний із відчуттям затишку, особистих кордонів і гармонії у стосунках.",
+    male: "Для чоловіка дім уві сні символізує опору, статус, внутрішній фундамент та бажання стабільності.",
+  },
+  key: {
+    female: "Жінкам ключ уві сні часто віщує відкриття нового етапу в особистому житті або важливе внутрішнє осяяння.",
+    male: "Чоловікам ключ уві сні частіше підказує нестандартний вихід із робочої чи життєвої задачі.",
+  },
+  love: {
+    female: "Для жінок цей образ відображає потребу в ніжності, взаємності й глибокому емоційному зв'язку.",
+    male: "Для чоловіків сон про кохання нерідко показує приховану вразливість або прагнення щирого прийняття.",
+  },
+  snake: {
+    female: "У жіночих снах змія символізує сильну інтуїцію, трансформацію або приховане суперництво.",
+    male: "У чоловічих снах змія попереджає про прихованого опонента, ризик у справах чи внутрішній конфлікт.",
+  },
+  spider: {
+    female: "Жінкам павук може вказувати на втому від дрібних турбот або токсичний вплив у колі спілкування.",
+    male: "Чоловікам павук частіше символізує заплутані проєкти, де потрібна витримка й чіткий план.",
+  },
+  teeth: {
+    female: "Для жінок сон про зуби часто пов'язаний із переживанням за власну привабливість, слова чи самооцінку.",
+    male: "Для чоловіків цей сон зазвичай відображає страх втратити авторитет, рішучість або позицію.",
+  },
+  train: {
+    female: "У жіночих снах потяг відображає очікування змін у житті чи страх прогавити важливу зустріч.",
+    male: "У чоловічих снах потяг найчастіше символізує рух до великої цілі, дедлайни та життєву стратегію.",
+  },
+  water: {
+    female: "Для жінок вода особливо чутливо передає глибину почуттів, інтуїцію та емоційне оновлення.",
+    male: "Для чоловіків вода уві сні показує рівень внутрішньої напруги: тиха гладь — зібраність, шторм — накопичений стрес.",
+  },
+};
+
+function getDreamGenderCtx() {
+  const gender = getCurrentUser()?.gender;
+  if (gender === "female") {
+    return {
+      gender: "female",
+      saw: "бачила",
+      felt: "відчувала",
+      fallbackHint:
+        "З погляду жіночої психології снів, цей образ підсвічує важливі емоційні зв'язки, інтуїцію та особисті межі.",
+    };
+  }
+  if (gender === "male") {
+    return {
+      gender: "male",
+      saw: "бачив",
+      felt: "відчував",
+      fallbackHint:
+        "З погляду чоловічої психології снів, цей символ частіше стосується рішень, викликів, контролю та самореалізації.",
+    };
+  }
+  return {
+    gender: "neutral",
+    saw: "бачив(ла)",
+    felt: "відчував(ла)",
+    fallbackHint: "",
+  };
+}
+
 let dreamsDbLoaded = false;
 
 async function loadDreamsDb() {
@@ -127,9 +198,10 @@ async function fetchGeminiDream(query, apiKey) {
   const prompt = `${contextNote}Користувач бачив уві сні: "${query}". Дай коротке, зрозуміле та цікаве тлумачення сну українською мовою у форматі JSON без markdown: {"title": "Назва образу (2-4 слова)", "meaningShort": "3 ключові слова через кому", "emotion": "1-2 емоційні стани через кому", "text": "Основне психологічне та символічне значення (2-3 речення)", "coincidence": "Чому трапляється збіг із реальністю: (1-2 речення)", "examples": ["Приклад сюжету 1 (до 10 слів)", "Приклад сюжету 2 (до 10 слів)", "Приклад сюжету 3 (до 10 слів)"]}`;
 
   const models = [
-    "gemini-flash-lite-latest",
-    "gemini-3.5-flash-lite",
-    "gemini-3-flash-preview",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+    "gemini-flash-latest",
   ];
 
   let lastErr = null;
@@ -209,32 +281,8 @@ export async function initMeaningPage() {
            </div>`
         : "";
 
-    const similarKeys = Object.keys(DREAM_SYMBOLS)
-      .filter((k) => DREAM_SYMBOLS[k].title !== title)
-      .slice(0, 3);
-    const similarHtml = `
-      <div class="analysis-similar">
-        <div class="similar-head">
-          <h4>📖 Схожі символи</h4>
-          <span>Дослідіть інші тлумачення</span>
-        </div>
-        <div class="similar-symbols-grid">
-          ${similarKeys
-            .map((k) => {
-              const s = DREAM_SYMBOLS[k];
-              const shortName = s.title.replace(" у сні", "");
-              return `
-                <button type="button" class="similar-symbol-card" data-jump-symbol="${k}">
-                  <img src="${s.icon}" alt="${shortName}" />
-                  <span>${shortName}</span>
-                </button>`;
-            })
-            .join("")}
-        </div>
-      </div>`;
-
     detailBox.innerHTML = `
-      <div class="meaning-analysis-grid">
+      <div class="meaning-analysis-grid ${examples.length === 0 ? "meaning-analysis-grid--single" : ""}">
         <div class="analysis-main">
           <div class="detail-header">
             <div class="detail-badge">
@@ -255,10 +303,7 @@ export async function initMeaningPage() {
           </div>
           <p class="detail-coincidence">${coincidence}</p>
         </div>
-        <div class="analysis-side">
-          ${examplesHtml}
-          ${similarHtml}
-        </div>
+        ${examplesHtml}
       </div>
     `;
 
@@ -267,12 +312,6 @@ export async function initMeaningPage() {
         const scenario = btn.dataset.example;
         if (searchInput) searchInput.value = scenario;
         runCustomInterpretation(scenario, true);
-      });
-    });
-
-    detailBox.querySelectorAll("[data-jump-symbol]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        renderSymbol(btn.dataset.jumpSymbol);
       });
     });
   }
@@ -289,10 +328,17 @@ export async function initMeaningPage() {
     const updated = [key, ...prev.filter((k) => k !== key)].slice(0, 4);
     setDataItem("recent_symbols", updated);
 
+    const gCtx = getDreamGenderCtx();
+    const genderNuance =
+      gCtx.gender !== "neutral"
+        ? SYMBOL_GENDER_NUANCE[key]?.[gCtx.gender] || ""
+        : "";
+    const fullText = genderNuance ? `${data.text} ${genderNuance}` : data.text;
+
     renderDetailCard({
       iconSrc: data.icon || "./img/icon/meaning.svg",
       title: data.title,
-      text: data.text,
+      text: fullText,
       coincidence: data.coincidence,
       meaningShort: data.meaningShort || "Символічний образ, рефлексія",
       emotion: data.emotion || "Зацікавленість, роздуми",
@@ -346,37 +392,25 @@ export async function initMeaningPage() {
       }
     }
 
+    const gCtx = getDreamGenderCtx();
+    const capClean = clean[0].toUpperCase() + clean.slice(1);
+    const fallbackExamples = [
+      `Ви бачите «${clean}» здалеку у спокійній обстановці.`,
+      `«${clean}» несподівано з'являється поруч і змінює сюжет сну.`,
+      `Ви взаємодієте з цим образом і ${gCtx.felt} сильний емоційний відгук.`,
+    ];
+    const genderTail = gCtx.fallbackHint ? ` ${gCtx.fallbackHint}` : "";
+
     renderDetailCard({
       iconSrc: "./img/icon/meaning.svg",
-      title: `Пошук: «${clean}»`,
-      text: "Шукаємо значення образу...",
-      coincidence: "Зачекай мить.",
+      title: `${capClean} у сні`,
+      text: `Сон, у якому ти ${gCtx.saw} «${clean}», зазвичай відображає приховані переживання, прагнення змін або пошук нової відповіді.${genderTail}`,
+      coincidence:
+        "Чому трапляється збіг: мозок удень фіксує слова, деталі чи емоції, пов'язані з цим образом, і вночі складає їх у символ сновидіння.",
+      meaningShort: "Підсвідомий знак, зміни, інтуїція",
+      emotion: "Цікавість, очікування",
+      examples: fallbackExamples,
     });
-    try {
-      const wiki = await fetchWikiSummary(clean);
-      if (wiki?.extract) {
-        renderDetailCard({
-          iconSrc: "./img/icon/meaning.svg",
-          title: wiki.title,
-          text: wiki.extract,
-          coincidence: "Джерело: відкритий REST API української Вікіпедії.",
-        });
-      } else {
-        renderDetailCard({
-          iconSrc: "./img/icon/meaning.svg",
-          title: `«${clean}»`,
-          text: "На жаль, за цим запитом не знайдено точного тлумачення.",
-          coincidence: "Спробуй сформулювати інакше або обери символ вище.",
-        });
-      }
-    } catch {
-      renderDetailCard({
-        iconSrc: "./img/icon/meaning.svg",
-        title: "Помилка мережі",
-        text: "Не вдалося отримати відповідь.",
-        coincidence: "Перевір інтернет-з'єднання.",
-      });
-    }
   }
 
   document.querySelectorAll(".meaning-extras .extra-card").forEach((card) => {
