@@ -1,0 +1,15 @@
+export const appState = {
+  currentPage: "home",
+  pendingMeaningSymbol: null,
+  loadPage: null,
+  initStatisticsPage: null,
+  initMeaningPage: null,
+  initEnigmaPage: null,
+  renderTodaySleep: null,
+  renderAuthOrProfile: null,
+  applyGenderText: null,
+  syncTestAccess: null,
+  renderJournalRecap: null,
+  openModal: null,
+  openSymbolInMeaning: null,
+};

@@ -1,0 +1,145 @@
+<main class="enigma">
+  <section class="journal-hero-banner">
+    <div class="journal-hero-banner__content">
+      <div class="journal-hero-banner__title-row">
+        <img src="./img/icon/diary.svg" alt="" class="journal-hero-banner__icon" />
+        <h1>Щоденник сну</h1>
+      </div>
+      <p>
+        Твій особистий простір для запису, аналізу та відстеження снів.
+        Фіксуй сни, свої емоції, символи та спостерігай за повторюваними темами.
+      </p>
+      <div class="journal-hero-banner__actions">
+        <label class="journal-import-btn" for="journal-import-input">
+          Імпортувати
+          <input type="file" id="journal-import-input" accept=".json,.txt,.md" hidden />
+        </label>
+        <span class="journal-import-status" id="journal-import-status" hidden></span>
+      </div>
+    </div>
+    <div class="journal-hero-banner__art" aria-hidden="true">
+      <img src="./img/cat.png" alt="" class="journal-hero-banner__cat" />
+    </div>
+  </section>
+
+  <section class="notebook-spread">
+    <div class="notebook-page notebook-page--left">
+      <div class="notebook-left-head">
+        <div class="notebook-left-titlebar">
+          <div class="notebook-left-title">
+            <img src="./img/icon/diary.svg" alt="" class="notebook-left-icon" />
+            <h2>Мої записи</h2>
+          </div>
+          <button
+            type="button"
+            class="notebook-new-btn"
+            id="journal-new-btn"
+            title="Новий запис"
+            aria-label="Новий запис"
+          >
+            +
+          </button>
+        </div>
+        <input
+          type="text"
+          id="journal-search-input"
+          class="notebook-search-input"
+          placeholder="Пошук або #тег..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="journal-entries" id="journal-entries"></div>
+    </div>
+
+    <div class="notebook-spine" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="notebook-page notebook-page--right">
+      <div class="notebook-right-head">
+        <div class="notebook-title-wrap">
+          <span class="notebook-title-quill" aria-hidden="true">🪶</span>
+          <input
+            type="text"
+            id="journal-title-input"
+            class="journal-title-input"
+            placeholder="Заголовок сну (необов'язково)..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="notebook-right-meta">
+          <span class="notebook-date-badge" id="journal-active-date">Новий запис</span>
+          <button
+            type="button"
+            class="notebook-delete-btn"
+            id="journal-delete-btn"
+            title="Видалити запис"
+            aria-label="Видалити запис"
+            hidden
+          >
+            🗑
+          </button>
+        </div>
+      </div>
+
+      <div class="journal-toolbar" role="toolbar" aria-label="Форматування тексту">
+        <button type="button" class="tool-btn" data-cmd="bold" title="Жирний"><b>B</b></button>
+        <button type="button" class="tool-btn" data-cmd="italic" title="Курсив"><i>I</i></button>
+        <button type="button" class="tool-btn" data-cmd="underline" title="Підкреслений"><u>U</u></button>
+        <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Список">• Список</button>
+        <label class="tool-btn tool-btn--photo" title="Додати фото">
+          📷 Фото
+          <input type="file" id="journal-photo-input" accept="image/*" multiple hidden />
+        </label>
+      </div>
+
+      <div
+        id="journal-editor"
+        class="journal-editor"
+        contenteditable="true"
+        data-placeholder="Запиши свій сон..."
+      ></div>
+
+      <div class="journal-photos-preview" id="journal-photos-preview" hidden></div>
+
+      <div class="journal-bottom-bar">
+        <div class="journal-moods-box">
+          <span class="journal-moods-label">Мої емоції:</span>
+          <div class="journal-mood-pills" id="journal-mood-pills">
+            <button type="button" class="mood-pill" data-mood="happy" title="Радість"><img src="./img/icon/mentality/emotions/happy.png" alt="Радість" /></button>
+            <button type="button" class="mood-pill" data-mood="calm" title="Спокій"><img src="./img/icon/mentality/emotions/calm.png" alt="Спокій" /></button>
+            <button type="button" class="mood-pill" data-mood="inlove" title="Закоханість"><img src="./img/icon/mentality/emotions/inlove.png" alt="Закоханість" /></button>
+            <button type="button" class="mood-pill" data-mood="surprised" title="Здивування"><img src="./img/icon/mentality/emotions/surprised.png" alt="Здивування" /></button>
+            <button type="button" class="mood-pill" data-mood="sleepy" title="Сонливість"><img src="./img/icon/mentality/emotions/sleepy.png" alt="Сонливість" /></button>
+            <button type="button" class="mood-pill" data-mood="sad" title="Сум"><img src="./img/icon/mentality/emotions/sad.png" alt="Сум" /></button>
+            <button type="button" class="mood-pill" data-mood="depressed" title="Пригніченість"><img src="./img/icon/mentality/emotions/depressed.png" alt="Пригніченість" /></button>
+            <button type="button" class="mood-pill" data-mood="angry" title="Злість"><img src="./img/icon/mentality/emotions/angry.png" alt="Злість" /></button>
+            <button type="button" class="mood-pill" data-mood="disgusted" title="Огида"><img src="./img/icon/mentality/emotions/disgusted.png" alt="Огида" /></button>
+          </div>
+        </div>
+
+        <div class="journal-tags-box">
+          <div class="journal-tags-input-row">
+            <input
+              type="text"
+              id="journal-tag-input"
+              placeholder="Додати тег..."
+              autocomplete="off"
+            />
+            <button type="button" id="journal-add-tag" title="Додати тег">+</button>
+          </div>
+          <div class="journal-tags-chips" id="journal-draft-tags"></div>
+        </div>
+      </div>
+
+      <div class="journal-editor-footer">
+        <button type="button" class="journal-save-btn" id="journal-save-btn">
+          Зберегти
+        </button>
+        <span class="journal-save-status" id="journal-save-status" hidden></span>
+      </div>
+    </div>
+  </section>
+</main>

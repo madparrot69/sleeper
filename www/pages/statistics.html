@@ -1,0 +1,103 @@
+<main class="statistics">
+  <div class="stats-header">
+    <h1>Ваша статистика</h1>
+    <div class="stats-actions">
+      <button type="button" class="stats-sync-btn" id="stats-sync-hc">
+        ↻ Health Connect
+      </button>
+      <button type="button" class="stats-sync-btn" id="stats-open-hc">
+        ⚙ Health Connect / Fit
+      </button>
+      <div class="stats-periods" id="stats-periods">
+        <button type="button" class="period-btn active" data-period="7d">
+          7 днів
+        </button>
+        <button type="button" class="period-btn" data-period="30d">
+          30 днів
+        </button>
+        <button type="button" class="period-btn" data-period="3m">
+          3 місяці
+        </button>
+        <button type="button" class="period-btn" data-period="1y">1 рік</button>
+      </div>
+    </div>
+  </div>
+  <p class="stats-sync-status" id="stats-sync-status" hidden></p>
+
+  <section class="stats-auth-gate" id="stats-auth-gate" hidden>
+    <div class="stats-auth-gate__icon">🌙</div>
+    <h2>Статистика доступна лише з акаунтом</h2>
+    <p>
+      Увійдіть або зареєструйтеся, щоб зберігати записи сну, бачити графіки,
+      фази сну та результати тесту.
+    </p>
+    <button type="button" class="stats-auth-gate__btn" id="stats-auth-btn">
+      Увійти / Зареєструватися
+    </button>
+  </section>
+
+  <div class="stats-grid">
+    <section class="stats-card stats-card--quality">
+      <h2>Якість сну</h2>
+      <div class="quality-body">
+        <div class="quality-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="48" />
+            <circle
+              class="ring-fill"
+              id="stats-ring-fill"
+              cx="60"
+              cy="60"
+              r="48"
+            />
+          </svg>
+          <div class="ring-value" id="stats-quality-percent">—</div>
+        </div>
+        <div class="quality-info">
+          <h3 id="stats-quality-title">Пройдіть тест</h3>
+          <p id="stats-quality-desc">
+            Пройдіть короткий тест на головній, щоб побачити оцінку якості сну.
+          </p>
+        </div>
+      </div>
+      <div class="quality-chart" id="stats-quality-chart"></div>
+    </section>
+
+    <section class="stats-card stats-card--duration">
+      <h2>Середній час сну</h2>
+      <div class="duration-avg" id="stats-avg-sleep">—</div>
+      <div class="sleep-bars" id="stats-sleep-bars"></div>
+    </section>
+
+    <section class="stats-card stats-card--logs">
+      <div class="card-top">
+        <h2>Записи сну</h2>
+        <span class="logs-today" id="stats-today-summary"></span>
+      </div>
+      <div class="logs-metric">
+        <strong id="stats-logs-count">0</strong>
+        <span id="stats-logs-hint">днів зафіксовано</span>
+      </div>
+      <div class="logs-chart" id="stats-logs-chart"></div>
+    </section>
+
+    <section class="stats-card stats-card--symbols">
+      <h2>Останні символи снів</h2>
+      <div class="stats-symbols-list" id="stats-symbols-list"></div>
+    </section>
+
+    <section class="stats-card stats-card--stages">
+      <h2>Фази сну</h2>
+      <div class="stages-body" id="stats-stages-body">
+        <p class="stats-empty">Синхронізуйте з Health Connect на телефоні, щоб побачити фази REM / Deep / Light.</p>
+      </div>
+    </section>
+
+    <section class="stats-card stats-card--hr">
+      <h2>Пульс уві сні</h2>
+      <div class="hr-body" id="stats-hr-body">
+        <p class="stats-empty">Немає даних пульсу — підключіть Mi Fitness через Health Connect.</p>
+      </div>
+    </section>
+  </div>
+</main>

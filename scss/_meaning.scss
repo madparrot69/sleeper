@@ -1,0 +1,444 @@
+@use "./base" as *;
+body {
+  .home.meaning {
+    gap: 14px;
+
+    .search {
+      gap: 8px;
+
+      input {
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
+
+      .meaning-ai-btn {
+        padding: 7px 14px;
+        border-radius: 16px;
+        border: none;
+        background: $accent;
+        color: #160d34;
+        font-size: 16px;
+        line-height: 1;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #a855f7;
+          color: #fff;
+        }
+      }
+    }
+
+    .meaning-hero {
+      width: 90%;
+      min-height: 190px;
+      padding: 24px 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(203, 108, 222, 0.25);
+      background: linear-gradient(
+        135deg,
+        rgba(88, 62, 158, 0.58) 0%,
+        rgba(28, 18, 68, 0.72) 100%
+      );
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+
+      .meaning-hero__text {
+        flex: 1;
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 10px;
+
+        h1 {
+          color: $accent;
+          font-size: 30px;
+          line-height: 1.2;
+        }
+
+        p {
+          color: rgba(255, 255, 255, 0.9);
+          font-size: 14.5px;
+          line-height: 1.5;
+        }
+      }
+
+      .meaning-hero__img {
+        width: 155px;
+        height: 155px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+    }
+
+    .meaning-symbols {
+      width: 90%;
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 10px;
+
+      h2 {
+        width: fit-content;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(22, 13, 52, 0.72);
+        border: 1px solid rgba(201, 169, 242, 0.2);
+        backdrop-filter: blur(6px);
+        color: $accent;
+        font-size: 15px;
+      }
+
+      .symbols-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+
+        .symbol-card {
+          display: flex;
+          flex-flow: column nowrap;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          padding: 10px 8px;
+          border-radius: 18px;
+          border: 1px solid rgba(201, 169, 242, 0.22);
+          background: rgba(28, 20, 66, 0.72);
+          backdrop-filter: blur(6px);
+          color: $accent;
+          font-size: 13px;
+          transition: all 0.2s ease;
+
+          .symbol-icon {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+          }
+
+          &:hover {
+            background: rgba(168, 85, 247, 0.3);
+            border-color: rgba(201, 169, 242, 0.55);
+            color: #fff;
+
+            .symbol-icon {
+              filter: brightness(0) invert(1);
+            }
+          }
+
+          &.active {
+            background: #a855f7;
+            border-color: #c9a9f2;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+
+            .symbol-icon {
+              filter: brightness(0) invert(1);
+            }
+          }
+        }
+      }
+    }
+
+    .meaning-detail {
+      width: 90%;
+      display: flex;
+      flex-flow: column nowrap;
+
+      .meaning-analysis-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        align-items: stretch;
+        gap: 14px;
+
+        &--single {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .analysis-side {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .analysis-main,
+      .analysis-examples,
+      .analysis-similar {
+        padding: 18px 20px;
+        border-radius: 22px;
+        border: 1px solid rgba(203, 108, 222, 0.24);
+        background: rgba(22, 13, 52, 0.68);
+        backdrop-filter: blur(6px);
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 10px;
+      }
+
+      .analysis-similar {
+        .similar-head {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 8px;
+
+          h4 {
+            color: $accent;
+            font-size: 15px;
+            margin: 0;
+          }
+
+          span {
+            color: rgba(255, 255, 255, 0.56);
+            font-size: 11px;
+          }
+        }
+
+        .similar-symbols-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+
+          .similar-symbol-card {
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 12px 8px;
+            border-radius: 16px;
+            border: 1px solid rgba(201, 169, 242, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            display: flex;
+            flex-flow: column nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+
+            img {
+              width: 28px;
+              height: 28px;
+              object-fit: contain;
+              filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.45));
+            }
+
+            span {
+              font-size: 12px;
+              font-weight: 600;
+              color: rgba(243, 232, 255, 0.92);
+            }
+
+            &:hover {
+              transform: translateY(-2px);
+              background: rgba(168, 85, 247, 0.22);
+              border-color: rgba(201, 169, 242, 0.48);
+            }
+          }
+        }
+      }
+
+      .analysis-main {
+        border-left: 3px solid #a855f7;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .detail-badge {
+          width: 42px;
+          height: 42px;
+          border-radius: 14px;
+          background: rgba(168, 85, 247, 0.25);
+          border: 1px solid rgba(201, 169, 242, 0.35);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          color: #fff;
+        }
+
+        h3 {
+          color: $accent;
+          font-size: 20px;
+        }
+      }
+
+      .detail-text {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+
+      .analysis-tags {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+
+        .analysis-tag {
+          padding: 10px 12px;
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(201, 169, 242, 0.16);
+          display: flex;
+          flex-flow: column nowrap;
+          gap: 3px;
+
+          .tag-label {
+            color: rgba(201, 169, 242, 0.72);
+            font-size: 11px;
+          }
+
+          strong {
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .detail-coincidence {
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: rgba(168, 85, 247, 0.14);
+        border: 1px solid rgba(201, 169, 242, 0.22);
+        color: #e9d5ff;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .analysis-examples {
+        .examples-head {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 8px;
+
+          h4 {
+            color: $accent;
+            font-size: 15px;
+            margin: 0;
+          }
+
+          span {
+            color: rgba(255, 255, 255, 0.52);
+            font-size: 11px;
+          }
+        }
+
+        .examples-list {
+          display: flex;
+          flex-flow: column nowrap;
+          gap: 8px;
+          flex: 1;
+          justify-content: space-between;
+
+          .example-item {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(201, 169, 242, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12.5px;
+            line-height: 1.35;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+
+            img {
+              width: 20px;
+              height: 20px;
+              object-fit: contain;
+              flex-shrink: 0;
+              opacity: 0.85;
+            }
+
+            &:hover {
+              background: rgba(168, 85, 247, 0.24);
+              border-color: rgba(201, 169, 242, 0.45);
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+
+    .meaning-extras {
+      width: 90%;
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 10px;
+      padding-bottom: 12px;
+
+      h2 {
+        width: fit-content;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(22, 13, 52, 0.72);
+        border: 1px solid rgba(201, 169, 242, 0.2);
+        color: $accent;
+        font-size: 15px;
+      }
+
+      .extras-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+
+        .extra-card {
+          padding: 12px 14px;
+          border-radius: 18px;
+          border: 1px solid rgba(201, 169, 242, 0.2);
+          background: rgba(22, 13, 52, 0.65);
+          backdrop-filter: blur(6px);
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          text-align: left;
+          transition: all 0.2s ease;
+
+          img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+          }
+
+          div {
+            flex: 1;
+            display: flex;
+            flex-flow: column nowrap;
+            gap: 2px;
+
+            strong {
+              color: $accent;
+              font-size: 13.5px;
+            }
+
+            span {
+              color: rgba(255, 255, 255, 0.7);
+              font-size: 11.5px;
+            }
+          }
+
+          .extra-arrow {
+            color: rgba(201, 169, 242, 0.7);
+            font-size: 15px;
+          }
+
+          &:hover {
+            background: rgba(168, 85, 247, 0.26);
+            border-color: rgba(201, 169, 242, 0.5);
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+config.js
+node_modules/
+.idea/
+desktop.ini
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties

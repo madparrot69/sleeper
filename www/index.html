@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleeper</title>
+    <link rel="stylesheet" href="./scss/main.css?v=5" />
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+    <script src="./config.js?v=5" defer></script>
+    <script type="module" src="./js/app.js?v=6"></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">
+      ☰
+    </button>
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer__group">
+        <button
+          type="button"
+          class="mobile-drawer__item active"
+          data-mobile-page="home"
+        >
+          <img src="./img/icon/home.svg" alt="home" />
+          <span>Головна</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-drawer__item"
+          data-mobile-page="./pages/meaning.html"
+        >
+          <img src="img/icon/statistics.svg" alt="meaning" />
+          <span>Тлумачення</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-drawer__item"
+          data-mobile-page="./pages/statistics.html"
+        >
+          <img src="img/icon/meaning.svg" alt="statistics" />
+          <span>Статистика</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-drawer__item"
+          data-mobile-page="./pages/enigma.html"
+        >
+          <img src="./img/icon/light-bulb.svg" alt="enigma" />
+          <span>Щоденник снів</span>
+        </button>
+      </div>
+      <div class="mobile-drawer__divider"></div>
+      <div class="mobile-drawer__group">
+        <button
+          type="button"
+          class="mobile-drawer__item"
+          data-mobile-modal="auth-modal"
+        >
+          <img src="./img/icon/profile.svg" alt="Profile" />
+          <span>Профіль</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-drawer__item"
+          data-mobile-modal="sleep-info-modal"
+        >
+          <img src="./img/icon/moon.svg" alt="moon" />
+          <span>Що таке сон</span>
+        </button>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div>
+        <img src="./img/logo.png" alt="logo" />
+        <h1>Sleeper</h1>
+        <p>Розгадай свої сни ♡</p>
+      </div>
+      <div class="buttons">
+        <button type="button" class="button1 active" data-page="home">
+          <img src="./img/icon/home.svg" alt="home" />
+          <p>Головна</p>
+        </button>
+        <button type="button" class="button2" data-page="./pages/meaning.html">
+          <img src="img/icon/statistics.svg" alt="meaning" />
+          <p>Тлумачення</p>
+        </button>
+        <button type="button" class="button3" data-page="./pages/statistics.html">
+          <img src="img/icon/meaning.svg" alt="statistics" />
+          <p>Статистика</p>
+        </button>
+        <button type="button" class="button4" data-page="./pages/enigma.html">
+          <img src="./img/icon/light-bulb.svg" alt="Dream Journal" />
+          <p>Щоденник снів</p>
+        </button>
+      </div>
+    </aside>
+    <main class="home">
+      <div class="search" id="home-search">
+        <img src="./img/icon/search.svg" alt="search" />
+        <input
+          type="text"
+          id="home-search-input"
+          placeholder="Пошук снів, символів або розділів..."
+          autocomplete="off"
+        />
+        <div class="search-results" id="home-search-results" hidden></div>
+      </div>
+
+      <div class="carousel-window">
+        <button type="button" class="prev" aria-label="Назад">←</button>
+        <ul class="carousel-track">
+          <li class="carousel-slide">
+            <div>
+              <h1>Чи якісно я сплю?</h1>
+              <p>
+                Повноцінний сон зміцнює імунітет, відновлює концентрацію та
+                підтримує стабільний настрій. Перевірте, чи працює ваш графік
+                сну на користь організму
+              </p>
+              <button class="next">Пройти короткий тест →</button>
+            </div>
+            <img src="./img/moon.png" alt="moon" />
+          </li>
+          <li class="carousel-slide">
+            <div>
+            <div>
+              <h1>Я лягаю спати регулярно</h1>
+              <div class="regular-sleep">
+                <span>Ні</span>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="1" />
+                  <span> </span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="2" />
+                  <span></span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="3" />
+                  <span></span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="4" />
+                  <span></span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="5" />
+                  <span></span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="6" />
+                  <span></span>
+                </label>
+                <label class="regular-sleep">
+                  <input type="radio" name="regular-sleep" value="7" />
+                  <span></span>
+                </label>
+                <span>Так</span>
+                <span>,</span>
+              </div>
+              <p>приблизно об</p>
+              <div class="time-scale _options-group">
+                <label class="scale-option">
+                  <input type="radio" name="bedtime" value="earlier" />
+                  <span>Раніше</span>
+                </label>
+
+                <label class="scale-option">
+                  <input type="radio" name="bedtime" value="10" />
+                  <span>10</span>
+                </label>
+
+                <label class="scale-option">
+                  <input type="radio" name="bedtime" value="11" checked />
+                  <span>11</span>
+                </label>
+
+                <label class="scale-option">
+                  <input type="radio" name="bedtime" value="12" />
+                  <span>12</span>
+                </label>
+
+                <label class="scale-option">
+                  <input type="radio" name="bedtime" value="later" />
+                  <span>Пізніше</span>
+                </label>
+              </div>
+              <button type="button" class="next">Далі</button>
+            </div>
+            </div>
+          </li>
+          <li class="carousel-slide">
+            <div>
+              <ul>
+                <li>
+                  <h1>Мій сон зазвичай триває</h1>
+                </li>
+                <li>
+                  <div class="sleep-duration _options-group">
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="less" />
+                      <span>Менше</span>
+                    </label>
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="5" />
+                      <span>5</span>
+                    </label>
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="6" />
+                      <span>6</span>
+                    </label>
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="7" />
+                      <span>7</span>
+                    </label>
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="8" />
+                      <span>8</span>
+                    </label>
+                    <label class="scale-option">
+                      <input type="radio" name="sleep-duration" value="9" />
+                      <span>9+</span>
+                    </label>
+                  </div>
+                  <span>год.</span>
+                </li>
+                <li>
+                  <button type="button" class="next">Далі</button>
+                </li>
+              </ul>
+            </div>
+            <img src="./img/sleep-time.png" alt="sleep time" />
+          </li>
+          <li class="carousel-slide">
+            <div>
+              <h1>За годину до сну я зазвичай</h1>
+              <div class="activities-before-bedtime _options-group">
+                <label class="scale-option">
+                  <input
+                    type="checkbox"
+                    name="activities"
+                    value="phone"
+                    data-score="-1"
+                  />
+                  <span>Гортаю стрічку в телефоні</span>
+                </label>
+                <label class="scale-option">
+                  <input
+                    type="checkbox"
+                    name="activities"
+                    value="tv"
+                    data-score="-1"
+                  />
+                  <span>Дивлюся серіал / YouTube</span>
+                </label>
+                <label class="scale-option">
+                  <input
+                    type="checkbox"
+                    name="activities"
+                    value="book"
+                    data-score="2"
+                  />
+                  <span>Читаю книгу або слухаю музику</span>
+                </label>
+                <label class="scale-option">
+                  <input
+                    type="checkbox"
+                    name="activities"
+                    value="drink"
+                    data-score="0"
+                  />
+                  <span>П'ю чай / воду / каву</span>
+                </label>
+                <label class="scale-option">
+                  <input
+                    type="checkbox"
+                    name="activities"
+                    value="sleep"
+                    data-score="3"
+                  />
+                  <span>Одразу вимикаю світло і лягаю</span>
+                </label>
+              </div>
+              <button class="next">Далі</button>
+            </div>
+          </li>
+          <li class="carousel-slide">
+            <div>
+              <h1>Я часто прокидаюся серед ночі</h1>
+              <div class="wake-up _options-group">
+                <ul>
+                  <li>
+                    <img
+                      src="./img/icon/moon-phase/1.svg"
+                      style="width: 40px; height: 40px"
+                      alt="moon-phase1"
+                    />
+                    <label class="scale-option">
+                      <input type="radio" name="wake-up" value="no" />
+                      <span>Сплю міцно до самого ранку</span>
+                    </label>
+                  </li>
+                  <li>
+                    <img
+                      src="./img/icon/moon-phase/2.svg"
+                      style="width: 40px; height: 40px"
+                      alt="moon-phase2"
+                    />
+                    <label class="scale-option">
+                      <input type="radio" name="wake-up" value="sometimes" />
+                      <span>Іноді прокидаюся, але швидко засинаю</span>
+                    </label>
+                  </li>
+                  <li>
+                    <img
+                      src="./img/icon/moon-phase/3.svg"
+                      style="width: 40px; height: 40px"
+                      alt="moon-phase3"
+                    />
+                    <label class="scale-option">
+                      <input type="radio" name="wake-up" value="often" />
+                      <span>Прокидаюся 2–3 рази за ніч</span>
+                    </label>
+                  </li>
+                  <li>
+                    <img
+                      src="./img/icon/moon-phase/4.svg"
+                      style="width: 40px; height: 40px"
+                      alt="moon-phase4"
+                    />
+                    <label class="scale-option">
+                      <input type="radio" name="wake-up" value="always" />
+                      <span>Сон дуже чутливий і уривчастий</span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="next">Далі</button>
+            </div>
+          </li>
+          <li class="carousel-slide">
+            <div>
+              <h1>Перші 15 хвилин після будильника я</h1>
+              <div class="after-alarm _options-group">
+                <label class="scale-option">
+                  <input type="radio" name="after-alarm" value="1" />
+                  <span>переставляю будильник 3 рази</span>
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="after-alarm" value="2" />
+                  <span>встаю, але мозок вмикається тільки після кави</span>
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="after-alarm" value="3" />
+                  <span id="alarm-sleepy-text"
+                    >трохи сонний, але швидко розходжуюся</span
+                  >
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="after-alarm" value="4" />
+                  <span>прокидаюся легко, іноді навіть до будильника</span>
+                </label>
+              </div>
+              <button type="button" class="next">Далі</button>
+            </div>
+          </li>
+          <li class="carousel-slide">
+            <div>
+              <h1>Вранці я пам'ятаю свої сни</h1>
+              <div class="remember-dreams _options-group">
+                <label class="scale-option">
+                  <input type="radio" name="remember-dreams" value="1" />
+                  <span>Майже щоночі, у деталях</span>
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="remember-dreams" value="2" />
+                  <span>Іноді уривками</span>
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="remember-dreams" value="3" />
+                  <span>Дуже рідко</span>
+                </label>
+                <label class="scale-option">
+                  <input type="radio" name="remember-dreams" value="4" />
+                  <span>Взагалі не пам'ятаю снів</span>
+                </label>
+              </div>
+              <button type="button" class="next">Завершити</button>
+            </div>
+          </li>
+          <li class="carousel-slide carousel-slide--result"></li>
+        </ul>
+      </div>
+      <div class="carousel-dots">
+        <ul></ul>
+      </div>
+      <form class="today-sleep" id="today-sleep-form" novalidate>
+        <div class="today-sleep__left">
+          <label for="today-sleep-hours" id="today-sleep-label">Я спав:</label>
+          <div class="date-picker" id="date-picker">
+            <button
+              type="button"
+              class="date-picker__trigger"
+              id="date-picker-trigger"
+            >
+              <span id="date-picker-label">02.12.2026</span>
+              <span class="date-picker__icon">📅</span>
+            </button>
+            <div class="date-popover" id="date-popover" hidden></div>
+            <input type="hidden" id="today-sleep-date" />
+          </div>
+        </div>
+        <div class="today-sleep__controls">
+          <input
+            type="number"
+            id="today-sleep-hours"
+            min="0"
+            max="24"
+            step="any"
+            placeholder="7.5"
+            required
+          />
+          <span>год.</span>
+          <button type="submit">Зберегти</button>
+        </div>
+        <span class="today-sleep__status" id="today-sleep-status"></span>
+        <button type="button" class="today-sleep__stats-link" id="go-to-stats">
+          Переглянути статистику →
+        </button>
+      </form>
+      <div class="dreams-info">
+        <p>
+          Сновидіння виникають переважно під час фази швидкого сну (REM-фази), коли
+          активність мозку майже не відрізняється від стану неспання. Протягом ночі ми
+          проходимо 4-6 циклів сну, і кожен наступний епізод REM триває довше.
+        </p>
+        <p>
+          Під час сну мозок сортує отриману за день інформацію, переводить спогади в
+          довготривалу пам'ять та очищає нейронні зв'язки. Саме тому сновидіння часто
+          здаються реальними, навіть якщо вони абсурдні.
+        </p>
+        <p>
+          Усвідомлене сновидіння — це стан, у якому ви розумієте, що спите, і можете
+          керувати сюжетом. Навчитися цьому допомагає щоденник снів та перевірка
+          реальності протягом дня.
+        </p>
+      </div>
+      <section class="today-dream" id="today-dream">
+        <div class="today-dream__header">
+          <h2 id="today-dream-title">Сьогодні уві сні я бачив...</h2>
+          <button
+            type="button"
+            class="today-dream__btn"
+            id="check-dream-meaning"
+          >
+            Перевірити значення →
+          </button>
+        </div>
+        <div class="today-dream__chips">
+          <button type="button" class="dream-chip" data-symbol="falling">
+            <img src="./img/icon/dream-meaning/falling.svg" alt="Падіння" />
+            <span>Падіння</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="wing">
+            <img src="./img/icon/dream-meaning/wing.svg" alt="Політ" />
+            <span>Політ</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="house">
+            <img src="./img/icon/dream-meaning/house.svg" alt="Дім" />
+            <span>Дім</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="key">
+            <img src="./img/icon/dream-meaning/key.svg" alt="Ключ" />
+            <span>Ключ</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="love">
+            <img src="./img/icon/dream-meaning/love.svg" alt="Кохання" />
+            <span>Кохання</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="snake">
+            <img src="./img/icon/dream-meaning/snake.svg" alt="Змія" />
+            <span>Змія</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="spider">
+            <img src="./img/icon/dream-meaning/spider.svg" alt="Павук" />
+            <span>Павук</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="teeth">
+            <img src="./img/icon/dream-meaning/teeth.svg" alt="Зуби" />
+            <span>Зуби</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="train">
+            <img src="./img/icon/dream-meaning/train.svg" alt="Потяг" />
+            <span>Потяг</span>
+          </button>
+          <button type="button" class="dream-chip" data-symbol="water">
+            <img src="./img/icon/dream-meaning/water.svg" alt="Вода" />
+            <span>Вода</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="enigma-card enigma-card--home">
+        <div class="enigma-label-row">
+          <h2>Останні сни</h2>
+          <button type="button" class="today-dream__btn" id="open-enigma-page">
+            Відкрити щоденник →
+          </button>
+        </div>
+        <div class="home-journal-list" id="home-journal-preview"></div>
+      </section>
+    </main>
+    <aside class="additional-content">
+      <nav class="customization">
+        <button type="button" data-modal="auth-modal">
+          <img src="./img/icon/profile.svg" alt="Profile" />
+        </button>
+        <button type="button" data-modal="sleep-info-modal">
+          <img src="./img/icon/moon.svg" alt="moon" />
+        </button>
+      </nav>
+      <div class="emotion-jar-panel" id="emotion-jar-panel" hidden>
+        <div class="emotion-jar-panel__head">
+          <div class="jar-head-icon" aria-hidden="true">♡</div>
+          <div class="jar-head-text">
+            <h2>Банка емоцій</h2>
+            <span id="emotion-jar-count">Які емоції супроводжують твої сни?</span>
+          </div>
+        </div>
+        <div class="emotion-jar-body">
+          <div class="emotion-jar-vessel">
+            <div class="emotion-jar-stage">
+              <img src="./img/icon/mentality/emotion-container/jar.png" class="jar-layer jar-layer--jar" alt="" />
+              <img src="./img/icon/mentality/emotion-container/bottom.png" class="jar-layer jar-layer--bottom" alt="" />
+              <canvas id="emotion-jar-canvas" class="jar-layer jar-layer--canvas" width="276" height="352"></canvas>
+              <img src="./img/icon/mentality/emotion-container/glass.png" class="jar-layer jar-layer--glass" alt="" />
+              <img src="./img/icon/mentality/emotion-container/cap.png" class="jar-layer jar-layer--cap" alt="" />
+              <div class="emotion-jar-tooltip" id="emotion-jar-tooltip" hidden></div>
+            </div>
+          </div>
+          <div class="emotion-jar-stats" id="emotion-jar-stats"></div>
+        </div>
+      </div>
+
+      <div class="aside-recap-panel" id="aside-recap-panel" hidden>
+        <div class="recap-head">
+          <h3>Dream Wrapped</h3>
+          <select id="journal-recap-month" class="recap-select" aria-label="Оберіть місяць"></select>
+        </div>
+        <div class="wrapped-slider" id="wrapped-slider">
+          <div class="wrapped-bars" id="wrapped-bars"></div>
+          <div class="wrapped-viewport" id="wrapped-viewport">
+            <div class="wrapped-track" id="wrapped-track"></div>
+          </div>
+          <div class="wrapped-nav">
+            <button type="button" class="wrapped-arrow" id="wrapped-prev" aria-label="Попередній слайд">‹</button>
+            <span class="wrapped-counter" id="wrapped-counter">1 / 1</span>
+            <button type="button" class="wrapped-arrow" id="wrapped-next" aria-label="Наступний слайд">›</button>
+          </div>
+        </div>
+        <div class="recap-tags-wrap" id="journal-recap-tags-wrap" hidden>
+          <span class="recap-tags-label">Топ тегів:</span>
+          <div class="recap-tags" id="journal-recap-tags"></div>
+        </div>
+      </div>
+      <div class="interesting-facts">
+        <h1>Цікаві факти</h1>
+        <ul>
+          <li>
+            <img src="./img/icon/eye.svg" alt="eye" />
+            <p>
+              Уві сні майже неможливо прочитати текст або визначити час на
+              годиннику.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/people.svg" alt="people" />
+            <p>
+              Усі «незнайомці» у снах це люди, яких ви бачили в реальному житті.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/puzzle.svg" alt="puzzle" />
+            <p>
+              Якщо довго займатися одноманітною справою перед сном, її патерни
+              перенесуться у сни.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/time.svg" alt="time" />
+            <p>
+              Ми забуваємо до 90% змісту сну вже за 10 хвилин після пробудження.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/paint.svg" alt="paint" />
+            <p>
+              До поширення кольорового телебачення близько 75% людей бачили
+              виключно чорно-білі сни; сьогодні цей показник становить менше
+              15%.
+            </p>
+          </li>
+        </ul>
+      </div>
+      <div class="advise">
+        <h1>Поради для сну</h1>
+        <ul>
+          <li>
+            <img src="./img/icon/1.svg" alt="1" />
+            <p>
+              За 3 години до сну жодної важкої їжі, за 2 години -роботи, за 1
+              годину екранів.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/2.svg" alt="2" />
+            <p>
+              Щоб згадати сон, після пробудження не беріть телефон і не
+              рухайтеся 30 секунд — зміна пози руйнує зв'язок із REM-фазою.
+            </p>
+          </li>
+          <li>
+            <img src="./img/icon/3.svg" alt="3" />
+            <p>
+              Одразу після пробудження записуйте ключові слова, а не весь сон
+            </p>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="modal-overlay" id="auth-modal" aria-hidden="true">
+      <div class="modal-card modal-card--auth">
+        <button type="button" class="modal-close" aria-label="Закрити">
+          ×
+        </button>
+        <div id="auth-view">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth-tab="login">
+              Увійти
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="register">
+              Зареєструватися
+            </button>
+          </div>
+
+          <form class="auth-form" id="auth-form" novalidate>
+            <div class="auth-field auth-field--name" hidden>
+              <label for="auth-name">Ім'я</label>
+              <input
+                type="text"
+                id="auth-name"
+                placeholder="Як до тебе звертатися?"
+              />
+            </div>
+            <div class="auth-field">
+              <label for="auth-email">Email</label>
+              <input
+                type="email"
+                id="auth-email"
+                placeholder="example@mail.com"
+                required
+              />
+            </div>
+            <div class="auth-field">
+              <label for="auth-password">Пароль</label>
+              <input
+                type="password"
+                id="auth-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <p class="auth-message" id="auth-message" hidden></p>
+            <button type="submit" class="auth-submit">Увійти</button>
+          </form>
+        </div>
+        <div class="profile-view" id="profile-view" hidden></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="sleep-info-modal" aria-hidden="true">
+      <button type="button" class="modal-close" aria-label="Закрити">
+        ×
+      </button>
+      <div class="modal-card modal-card--info">
+        <div class="sleep-modal-hero">
+          <div class="sleep-modal-hero__text">
+            <h2>Що таке сон і як він працює?</h2>
+            <p>
+              Сон — це не просто відпочинок.<br />
+              Це цілий світ, у якому мозок продовжує працювати.
+            </p>
+          </div>
+        </div>
+
+        <div class="sleep-sections">
+          <section>
+            <div class="sleep-card-icon">
+              <img src="./img/icon/light-bulb.svg" alt="Мозок" />
+            </div>
+            <h3>Відновлення мозку</h3>
+            <p>
+              Під час сну мозок обробляє інформацію, зміцнює пам'ять і відновлює
+              ресурси.
+            </p>
+          </section>
+          <section>
+            <div class="sleep-card-icon">
+              <img src="./img/icon/dream-meaning/love.svg" alt="Тіло" />
+            </div>
+            <h3>Користь для тіла</h3>
+            <p>
+              Сон підтримує імунітет, регулює гормони, знижує рівень стресу та
+              допомагає серцю працювати стабільно.
+            </p>
+          </section>
+          <section>
+            <div class="sleep-card-icon">
+              <img src="./img/icon/moon.svg" alt="Натхнення" />
+            </div>
+            <h3>Джерело натхнення</h3>
+            <p>
+              Саме уві сні мозок знаходить креативні рішення, обробляє емоції та
+              надихає на нові ідеї.
+            </p>
+          </section>
+        </div>
+
+        <div class="sleep-modal-footer">
+          <span class="sleep-footer-badge">i</span>
+          <p>
+            Якісний сон — це ключ до гарного настрою, міцного здоров'я та
+            продуктивного дня.
+            <em
+              >І іноді саме у снах ми знаходимо відповіді на найважливіші
+              питання... ♡</em
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

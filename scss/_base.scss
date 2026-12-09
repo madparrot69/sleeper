@@ -1,0 +1,27 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=M+PLUS+Rounded+1c&display=swap");
+
+$bgc: color;
+$active: #66509a;
+$accent: #c9a9f2;
+
+@mixin dfc {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+}
+li {
+  list-style: none;
+}
+button {
+  cursor: pointer;
+}
+label {
+  cursor: pointer;
+}
