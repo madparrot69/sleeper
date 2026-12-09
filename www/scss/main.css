@@ -225,8 +225,7 @@ body .additional-content .emotion-jar-panel .emotion-jar-stats .jar-stat-row.is-
 body .additional-content .emotion-jar-panel .emotion-jar-stats .jar-stat-row img {
   width: 21px;
   height: 21px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .additional-content .emotion-jar-panel .emotion-jar-stats .jar-stat-row .jar-stat-name {
@@ -254,9 +253,7 @@ body .additional-content .emotion-jar-panel .emotion-jar-stage {
 body .additional-content .emotion-jar-panel .emotion-jar-stage .jar-layer {
   position: absolute;
   pointer-events: none;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
 }
 body .additional-content .emotion-jar-panel .emotion-jar-stage .jar-layer--jar {
   bottom: 1.5%;
@@ -329,8 +326,7 @@ body .additional-content .emotion-jar-panel .emotion-jar-stage .emotion-jar-tool
 body .additional-content .emotion-jar-panel .emotion-jar-stage .emotion-jar-tooltip__head img {
   width: 16px;
   height: 16px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .additional-content .emotion-jar-panel .emotion-jar-stage .emotion-jar-tooltip strong {
@@ -380,8 +376,7 @@ body .additional-content .aside-recap-panel .recap-head h3::after {
   text-shadow: 0 0 10px rgba(216, 180, 254, 0.85);
 }
 body .additional-content .aside-recap-panel .recap-head .recap-select {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   color-scheme: dark;
   padding: 5px 26px 5px 12px;
@@ -437,9 +432,7 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-viewport {
   overflow: hidden;
   border-radius: 18px;
   touch-action: pan-y;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
 }
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-track {
   display: flex;
@@ -478,14 +471,10 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide--illu
   height: 92%;
   width: auto;
   max-width: 44%;
-  -o-object-fit: contain;
-     object-fit: contain;
-  -o-object-position: bottom right;
-     object-position: bottom right;
+  object-fit: contain;
+  object-position: bottom right;
   pointer-events: none;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
   z-index: 1;
   opacity: 0.92;
   filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.42));
@@ -524,8 +513,7 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrap
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-hero-row .wrapped-mood-icon {
   width: 46px;
   height: 46px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
 }
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-hero-row .wrapped-big-num {
@@ -550,8 +538,7 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrap
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-mini-bars .wrapped-mini-bar img {
   width: 18px;
   height: 18px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-mini-bars .wrapped-mini-bar .wrapped-mini-track {
   height: 7px;
@@ -605,8 +592,7 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrap
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-highlight-badge img {
   width: 16px;
   height: 16px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-highlight-badge span {
   font-size: 11.5px;
@@ -651,8 +637,7 @@ body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrap
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-archetype-head img {
   width: 34px;
   height: 34px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .additional-content .aside-recap-panel .wrapped-slider .wrapped-slide .wrapped-archetype-footer {
   display: flex;
@@ -877,9 +862,6 @@ body .home .search input:-webkit-autofill, body .home .search input:-webkit-auto
   -webkit-text-fill-color: #eae7e7 !important;
   caret-color: #eae7e7;
 }
-body .home .search input::-moz-placeholder {
-  color: rgba(234, 231, 231, 0.5);
-}
 body .home .search input::placeholder {
   color: rgba(234, 231, 231, 0.5);
 }
@@ -1034,7 +1016,6 @@ body .home .carousel-window .carousel-track .carousel-slide:nth-child(1) div h1 
   line-height: 1.15;
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(1) div button {
-  width: -moz-fit-content;
   width: fit-content;
   min-width: 60%;
   padding: 13px 22px;
@@ -1110,7 +1091,6 @@ body .home .carousel-window .carousel-track .carousel-slide:nth-child(2) div .re
   box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(2) div .time-scale {
-  width: -moz-fit-content;
   width: fit-content;
   max-width: 100%;
   height: auto;
@@ -1124,7 +1104,6 @@ body .home .carousel-window .carousel-track .carousel-slide:nth-child(2) div .ti
   backdrop-filter: blur(8px);
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(2) div button {
-  width: -moz-fit-content;
   width: fit-content;
   min-width: 170px;
   padding: 12px 24px;
@@ -1383,8 +1362,7 @@ body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--resu
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col .result-owl {
   width: 118px;
   height: auto;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.5));
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col .result-desc {
@@ -1466,8 +1444,7 @@ body .home .carousel-window ._options-group span {
 body .home .carousel-window input[type=radio],
 body .home .carousel-window input[type=checkbox] {
   -webkit-appearance: none;
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   margin: 0;
 }
 body .home .carousel-window ._options-group input:checked + span {
@@ -1651,8 +1628,7 @@ body .home .today-sleep__controls input {
   text-align: center;
   outline: none;
   -moz-appearance: textfield;
-  -webkit-appearance: textfield;
-          appearance: textfield;
+  appearance: textfield;
 }
 body .home .today-sleep__controls input::-webkit-outer-spin-button, body .home .today-sleep__controls input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -1770,8 +1746,7 @@ body .home .today-dream__chips .dream-chip {
 body .home .today-dream__chips .dream-chip img {
   width: 18px;
   height: 18px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .home .today-dream__chips .dream-chip:hover {
   background: rgba(168, 85, 247, 0.25);
@@ -1880,8 +1855,7 @@ body .modal-overlay .modal-card .sleep-modal-hero__text p {
 body .modal-overlay .modal-card .sleep-modal-hero__img {
   width: 170px;
   height: 130px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
   margin-right: 18px;
 }
@@ -1964,9 +1938,6 @@ body .modal-overlay .modal-card .auth-form .auth-field input {
   outline: none;
   font-size: 14px;
 }
-body .modal-overlay .modal-card .auth-form .auth-field input::-moz-placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
 body .modal-overlay .modal-card .auth-form .auth-field input::placeholder {
   color: rgba(255, 255, 255, 0.4);
 }
@@ -2031,8 +2002,7 @@ body .modal-overlay .modal-card .sleep-sections section .sleep-card-icon {
 body .modal-overlay .modal-card .sleep-sections section .sleep-card-icon img {
   width: 22px;
   height: 22px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .modal-overlay .modal-card .sleep-sections section h3 {
   color: #c9a9f2;
@@ -2342,8 +2312,7 @@ body .modal-overlay .modal-card .profile-view .profile-right .profile-metrics-ro
 body .modal-overlay .modal-card .profile-view .profile-right .profile-metrics-row .metric-tile__top img {
   width: 20px;
   height: 20px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .modal-overlay .modal-card .profile-view .profile-right .profile-metrics-row .metric-tile__top strong {
@@ -2603,8 +2572,7 @@ body .modal-overlay .modal-card .profile-view .profile-symbols .profile-symbol-c
 body .modal-overlay .modal-card .profile-view .profile-symbols .profile-symbol-chip img {
   width: 15px;
   height: 15px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .modal-overlay .modal-card .profile-view .profile-gender {
   display: flex;
@@ -2713,8 +2681,7 @@ body .home.meaning .meaning-hero .meaning-hero__text p {
 body .home.meaning .meaning-hero .meaning-hero__img {
   width: 155px;
   height: 155px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.meaning .meaning-symbols {
@@ -2724,7 +2691,6 @@ body .home.meaning .meaning-symbols {
   gap: 10px;
 }
 body .home.meaning .meaning-symbols h2 {
-  width: -moz-fit-content;
   width: fit-content;
   padding: 5px 14px;
   border-radius: 999px;
@@ -2757,8 +2723,7 @@ body .home.meaning .meaning-symbols .symbols-grid .symbol-card {
 body .home.meaning .meaning-symbols .symbols-grid .symbol-card .symbol-icon {
   width: 28px;
   height: 28px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .home.meaning .meaning-symbols .symbols-grid .symbol-card:hover {
   background: rgba(168, 85, 247, 0.3);
@@ -2902,8 +2867,7 @@ body .home.meaning .meaning-detail .analysis-examples .examples-list .example-it
 body .home.meaning .meaning-detail .analysis-examples .examples-list .example-item img {
   width: 20px;
   height: 20px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
   opacity: 0.85;
 }
@@ -2920,7 +2884,6 @@ body .home.meaning .meaning-extras {
   padding-bottom: 12px;
 }
 body .home.meaning .meaning-extras h2 {
-  width: -moz-fit-content;
   width: fit-content;
   padding: 5px 14px;
   border-radius: 999px;
@@ -2949,8 +2912,7 @@ body .home.meaning .meaning-extras .extras-grid .extra-card {
 body .home.meaning .meaning-extras .extras-grid .extra-card img {
   width: 24px;
   height: 24px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.meaning .meaning-extras .extras-grid .extra-card div {
@@ -3277,8 +3239,7 @@ body .home.statistics .stats-grid .stats-card--symbols .stats-symbols-list .stat
 body .home.statistics .stats-grid .stats-card--symbols .stats-symbols-list .stats-symbol-item .stats-symbol-circle img {
   width: 26px;
   height: 26px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .home.statistics .stats-grid .stats-card--symbols .stats-symbols-list .stats-symbol-item span {
   color: rgba(255, 255, 255, 0.88);
@@ -3438,8 +3399,7 @@ body .enigma-card .home-journal-list .home-journal-empty {
   font-size: 12.5px;
 }
 body .enigma-card .home-journal-list .home-journal-item {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   width: 100%;
   padding: 10px 12px;
@@ -3461,8 +3421,7 @@ body .enigma-card .home-journal-list .home-journal-item:hover {
 body .enigma-card .home-journal-list .home-journal-item__icon {
   width: 34px;
   height: 34px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .enigma-card .home-journal-list .home-journal-item__body {
@@ -3707,8 +3666,7 @@ body .home.enigma .journal-hero-banner__art {
 body .home.enigma .journal-hero-banner__cat {
   height: 146px;
   width: auto;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.45));
 }
 body .home.enigma .enigma-block {
@@ -3840,8 +3798,7 @@ body .home.enigma .notebook-spread .notebook-left-head .notebook-left-icon {
 }
 body .home.enigma .notebook-spread .notebook-left-head .notebook-new-btn {
   position: relative;
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   width: 32px;
   height: 32px;
@@ -3891,9 +3848,6 @@ body .home.enigma .notebook-spread .notebook-left-head .notebook-search-input {
   font-size: 12px;
   outline: none;
 }
-body .home.enigma .notebook-spread .notebook-left-head .notebook-search-input::-moz-placeholder {
-  color: rgba(255, 255, 255, 0.45);
-}
 body .home.enigma .notebook-spread .notebook-left-head .notebook-search-input::placeholder {
   color: rgba(255, 255, 255, 0.45);
 }
@@ -3922,8 +3876,7 @@ body .home.enigma .notebook-spread .journal-entries .journal-empty {
 }
 body .home.enigma .notebook-spread .journal-entries .notebook-entry-item {
   position: relative;
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   width: 100%;
   padding: 10px 12px;
@@ -3945,8 +3898,7 @@ body .home.enigma .notebook-spread .journal-entries .notebook-entry-item__icon {
   border-radius: 50%;
   background: rgba(168, 85, 247, 0.22);
   border: 1px solid rgba(201, 169, 242, 0.28);
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.enigma .notebook-spread .journal-entries .notebook-entry-item__text {
@@ -4022,8 +3974,7 @@ body .home.enigma .notebook-spread .notebook-right-head .notebook-date-badge {
   font-weight: 600;
 }
 body .home.enigma .notebook-spread .notebook-right-head .notebook-delete-btn {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   width: 28px;
   height: 28px;
@@ -4056,10 +4007,6 @@ body .home.enigma .notebook-spread .journal-title-input {
   font-weight: 700;
   outline: none;
 }
-body .home.enigma .notebook-spread .journal-title-input::-moz-placeholder {
-  color: rgba(67, 41, 117, 0.45);
-  font-weight: 500;
-}
 body .home.enigma .notebook-spread .journal-title-input::placeholder {
   color: rgba(67, 41, 117, 0.45);
   font-weight: 500;
@@ -4073,8 +4020,7 @@ body .home.enigma .notebook-spread .journal-toolbar {
   gap: 6px;
 }
 body .home.enigma .notebook-spread .journal-toolbar .tool-btn {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   padding: 4px 10px;
   border-radius: 9px;
@@ -4162,8 +4108,7 @@ body .home.enigma .notebook-spread .journal-photos-preview .journal-photo-thumb 
 body .home.enigma .notebook-spread .journal-photos-preview .journal-photo-thumb img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 body .home.enigma .notebook-spread .journal-photos-preview .journal-photo-thumb button {
   position: absolute;
@@ -4205,9 +4150,6 @@ body .home.enigma .notebook-spread .journal-tags-box .journal-tags-input-row inp
   color: #281645;
   font-size: 12px;
   outline: none;
-}
-body .home.enigma .notebook-spread .journal-tags-box .journal-tags-input-row input::-moz-placeholder {
-  color: rgba(67, 41, 117, 0.52);
 }
 body .home.enigma .notebook-spread .journal-tags-box .journal-tags-input-row input::placeholder {
   color: rgba(67, 41, 117, 0.52);
@@ -4265,8 +4207,7 @@ body .home.enigma .notebook-spread .journal-moods-box .journal-mood-pills {
   gap: 6px;
 }
 body .home.enigma .notebook-spread .journal-moods-box .journal-mood-pills .mood-pill {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   width: 30px;
   height: 30px;
@@ -4283,8 +4224,7 @@ body .home.enigma .notebook-spread .journal-moods-box .journal-mood-pills .mood-
 body .home.enigma .notebook-spread .journal-moods-box .journal-mood-pills .mood-pill img {
   width: 22px;
   height: 22px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 body .home.enigma .notebook-spread .journal-moods-box .journal-mood-pills .mood-pill:hover {
   transform: scale(1.1);
@@ -4358,8 +4298,7 @@ body .home.enigma .journal-summary__main .summary-mood-chip {
 body .home.enigma .journal-summary__main .summary-mood-chip img {
   width: 16px;
   height: 16px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.enigma .journal-editor-card {
@@ -4383,10 +4322,6 @@ body .home.enigma .journal-editor-card .journal-title-input {
   font-weight: 600;
   outline: none;
 }
-body .home.enigma .journal-editor-card .journal-title-input::-moz-placeholder {
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 400;
-}
 body .home.enigma .journal-editor-card .journal-title-input::placeholder {
   color: rgba(255, 255, 255, 0.45);
   font-weight: 400;
@@ -4397,8 +4332,7 @@ body .home.enigma .journal-editor-card .journal-toolbar {
   gap: 6px;
 }
 body .home.enigma .journal-editor-card .journal-toolbar .tool-btn {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   padding: 6px 12px;
   border-radius: 12px;
@@ -4483,8 +4417,7 @@ body .home.enigma .journal-editor-card .journal-photos-preview .journal-photo-th
 body .home.enigma .journal-editor-card .journal-photos-preview .journal-photo-thumb img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 body .home.enigma .journal-editor-card .journal-photos-preview .journal-photo-thumb button {
   position: absolute;
@@ -4523,9 +4456,6 @@ body .home.enigma .journal-editor-card .journal-tags-box .journal-tags-input-row
   color: #fff;
   font-size: 13px;
   outline: none;
-}
-body .home.enigma .journal-editor-card .journal-tags-box .journal-tags-input-row input::-moz-placeholder {
-  color: rgba(255, 255, 255, 0.45);
 }
 body .home.enigma .journal-editor-card .journal-tags-box .journal-tags-input-row input::placeholder {
   color: rgba(255, 255, 255, 0.45);
@@ -4577,8 +4507,7 @@ body .home.enigma .journal-editor-card .journal-moods-box .journal-mood-pills {
   gap: 6px;
 }
 body .home.enigma .journal-editor-card .journal-moods-box .journal-mood-pills .mood-pill {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   display: inline-flex;
   align-items: center;
@@ -4594,8 +4523,7 @@ body .home.enigma .journal-editor-card .journal-moods-box .journal-mood-pills .m
 body .home.enigma .journal-editor-card .journal-moods-box .journal-mood-pills .mood-pill img {
   width: 18px;
   height: 18px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.enigma .journal-editor-card .journal-moods-box .journal-mood-pills .mood-pill.active {
@@ -4660,9 +4588,6 @@ body .home.enigma .journal-list-section .journal-list-head .journal-filter-searc
   font-size: 13px;
   outline: none;
 }
-body .home.enigma .journal-list-section .journal-list-head .journal-filter-search input::-moz-placeholder {
-  color: rgba(255, 255, 255, 0.45);
-}
 body .home.enigma .journal-list-section .journal-list-head .journal-filter-search input::placeholder {
   color: rgba(255, 255, 255, 0.45);
 }
@@ -4702,8 +4627,7 @@ body .home.enigma .journal-list-section .journal-entries .journal-entry-card .en
 body .home.enigma .journal-list-section .journal-entries .journal-entry-card .entry-head__left .entry-marble-dot {
   width: 24px;
   height: 24px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.enigma .journal-list-section .journal-entries .journal-entry-card .entry-head__left h3 {
@@ -4756,8 +4680,7 @@ body .home.enigma .journal-list-section .journal-entries .journal-entry-card .en
   max-width: 140px;
   max-height: 140px;
   border-radius: 12px;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   border: 1px solid rgba(201, 169, 242, 0.25);
 }
 body .home.enigma .journal-list-section .journal-entries .journal-entry-card .entry-tags {
@@ -4801,8 +4724,7 @@ body .home.enigma .journal-recap-card .recap-head .recap-subtitle {
   margin: 0;
 }
 body .home.enigma .journal-recap-card .recap-head .recap-select {
-  -moz-appearance: none;
-       appearance: none;
+  appearance: none;
   -webkit-appearance: none;
   padding: 8px 14px;
   border-radius: 14px;
@@ -4873,8 +4795,7 @@ body .home.enigma .journal-recap-card .recap-moods .summary-mood-chip {
 body .home.enigma .journal-recap-card .recap-moods .summary-mood-chip img {
   width: 16px;
   height: 16px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   flex-shrink: 0;
 }
 body .home.enigma .journal-recap-card .recap-tags-wrap {
@@ -5710,8 +5631,7 @@ body .home.enigma .journal-recap-card .recap-tags-wrap .recap-tags .recap-tag-pi
   body .mobile-drawer__item img {
     width: 22px;
     height: 22px;
-    -o-object-fit: contain;
-       object-fit: contain;
+    object-fit: contain;
   }
   body .mobile-drawer__item:hover, body .mobile-drawer__item.active {
     background: #66509a;
@@ -5808,4 +5728,4 @@ body .home.enigma .journal-recap-card .recap-tags-wrap .recap-tags .recap-tag-pi
     height: 135px;
     margin: 0 auto;
   }
-}/*# sourceMappingURL=main.css.map */
+}

@@ -1,14 +1,14 @@
-import { initHealthAutoSync } from "./core/health.js";
-import { appState } from "./core/state.js";
-import { initCloudSync } from "./core/storage.js";
-import { initHomeEnigma } from "./features/enigma.js?v=7";
-import { initHomeCarousel } from "./features/home-carousel.js?v=7";
-import { initHomeDaily } from "./features/home-daily.js";
-import { initHomeSearch } from "./features/home-search.js";
-import { initMeaningPage } from "./features/meaning.js?v=9";
-import { initMobileNav } from "./features/mobile-nav.js";
-import { initModals } from "./features/modals.js";
-import { initStatisticsPage } from "./features/statistics.js";
+import { initHealthAutoSync } from "./core/health.js?v=10";
+import { appState } from "./core/state.js?v=10";
+import { initCloudSync } from "./core/storage.js?v=10";
+import { initHomeEnigma } from "./features/enigma.js?v=10";
+import { initHomeCarousel } from "./features/home-carousel.js?v=10";
+import { initHomeDaily } from "./features/home-daily.js?v=10";
+import { initHomeSearch } from "./features/home-search.js?v=10";
+import { initMeaningPage } from "./features/meaning.js?v=10";
+import { initMobileNav } from "./features/mobile-nav.js?v=10";
+import { initModals } from "./features/modals.js?v=10";
+import { initStatisticsPage } from "./features/statistics.js?v=10";
 
 const mainContainer = document.querySelector("main");
 const navButtons = document.querySelectorAll(".sidebar .buttons button[data-page]");
