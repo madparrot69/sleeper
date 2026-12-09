@@ -1,11 +1,11 @@
 import { initHealthAutoSync } from "./core/health.js";
 import { appState } from "./core/state.js";
 import { initCloudSync } from "./core/storage.js";
-import { initHomeEnigma } from "./features/enigma.js?v=6";
-import { initHomeCarousel } from "./features/home-carousel.js";
+import { initHomeEnigma } from "./features/enigma.js?v=7";
+import { initHomeCarousel } from "./features/home-carousel.js?v=7";
 import { initHomeDaily } from "./features/home-daily.js";
 import { initHomeSearch } from "./features/home-search.js";
-import { initMeaningPage } from "./features/meaning.js";
+import { initMeaningPage } from "./features/meaning.js?v=7";
 import { initMobileNav } from "./features/mobile-nav.js";
 import { initModals } from "./features/modals.js";
 import { initStatisticsPage } from "./features/statistics.js";
