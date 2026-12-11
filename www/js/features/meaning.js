@@ -229,12 +229,11 @@ function parseAiJson(rawText) {
 async function fetchGeminiDream(query, apiKey) {
   const prompt = buildDreamPrompt(query);
   const models = [
-    "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
     "gemini-2.0-flash",
     "gemini-flash-latest",
   ];
-  const isVertexKey = apiKey.startsWith("AQ.");
   const payload = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: "application/json" },
@@ -242,10 +241,7 @@ async function fetchGeminiDream(query, apiKey) {
 
   let lastErr = null;
   for (const model of models) {
-    const endpoint = isVertexKey
-      ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
-      : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     try {
@@ -257,7 +253,8 @@ async function fetchGeminiDream(query, apiKey) {
       });
       clearTimeout(timer);
       if (!res.ok) {
-        lastErr = new Error(`Gemini API ${model}: ${res.status}`);
+        const errText = await res.text().catch(() => "");
+        lastErr = new Error(`Gemini API ${model}: ${res.status} ${errText.slice(0, 140)}`);
         continue;
       }
       const data = await res.json();
@@ -520,8 +517,9 @@ export async function initMeaningPage() {
     }
 
     symbolCards.forEach((card) => card.classList.remove("active"));
-    const apiKey =
-      window.SLEEPER_GEMINI_KEY || localStorage.getItem("sleeper_gemini_key");
+    const storedKey = (localStorage.getItem("sleeper_gemini_key") || "").trim();
+    const configKey = (window.SLEEPER_GEMINI_KEY || "").trim();
+    const apiKey = storedKey || configKey;
 
     renderDetailCard({
       iconSrc: "./img/icon/light-bulb.svg",
