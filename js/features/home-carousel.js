@@ -179,28 +179,28 @@ export function initHomeCarousel() {
     resultSlide.innerHTML = `
       <div class="result-header">
         <h1>${title}</h1>
-        <p class="result-desc">${description}</p>
       </div>
       <div class="result-grid">
-        <div class="result-ring-col">
+        <div class="result-left-col">
           <div class="result-ring" style="--ring-deg: ${ringDeg}deg;">
             <div class="result-ring__inner">
               <strong>${percent}%</strong>
               <span>${score} з ${MAX_SCORE}</span>
             </div>
           </div>
+          <button type="button" class="restart">Пройти ще раз →</button>
         </div>
-        <div class="result-center-col">
-          <img class="result-owl" src="./img/owl.png" alt="Сова" />
-        </div>
-        <div class="result-tips-col">
-          <div class="result-tips">
-            <h2>🌙 Підготовка до сну</h2>
+        <div class="result-mid-col">
+          <div class="result-card result-conclusion">
+            <h2>🌙 Висновок</h2>
+            <p class="result-desc">${description}</p>
+          </div>
+          <div class="result-card result-tips">
+            <h2>🪷 Поради для сну</h2>
             <ul>
               ${tips.map((tip) => `<li>${tip}</li>`).join("")}
             </ul>
           </div>
-          <button type="button" class="restart">Пройти ще раз</button>
         </div>
       </div>
     `;

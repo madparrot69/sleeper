@@ -1175,16 +1175,16 @@ body .home .carousel-window .carousel-track .carousel-slide:nth-child(5) div {
   height: 100%;
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(5) div ul {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 10px 4%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(5) div ul li {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
-  width: 318px;
-  min-height: 58px;
+  width: 100%;
+  min-height: 46px;
 }
 body .home .carousel-window .carousel-track .carousel-slide:nth-child(5) div ul li input[type=radio] {
   display: none;
@@ -1274,61 +1274,66 @@ body .home .carousel-window .carousel-track .carousel-slide:nth-child(7) button 
   font-weight: 600;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result {
+  position: relative;
   display: flex;
   flex-flow: column nowrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   height: 100%;
   padding: 16px 22px;
+  overflow: hidden;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
   padding-right: 46px;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header h1 {
-  font-size: 20px;
+  font-size: 22px;
   margin: 0;
   color: #fff;
-  flex-shrink: 0;
-}
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header .result-desc {
-  margin: 0;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(201, 169, 242, 0.28);
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: rgba(243, 232, 255, 0.92);
-  max-width: 58%;
-  text-align: right;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-grid {
+  position: relative;
+  z-index: 2;
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: auto 1fr 1.25fr;
+  grid-template-columns: 185px minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  gap: 22px;
 }
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring-col {
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-left-col {
   display: flex;
+  flex-flow: column nowrap;
   align-items: center;
   justify-content: center;
+  gap: 14px;
+}
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-left-col .restart {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ede9fe 0%, #c4b5fd 100%);
+  color: #1e1238;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring {
-  width: 112px;
-  height: 112px;
+  width: 134px;
+  height: 134px;
   border-radius: 50%;
   padding: 9px;
   background: conic-gradient(#fbbf24 0deg var(--ring-deg, 32deg), rgba(255, 255, 255, 0.14) var(--ring-deg, 32deg) 360deg);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 22px rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 26px rgba(168, 85, 247, 0.38);
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring__inner {
   width: 100%;
@@ -1339,80 +1344,52 @@ body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--resu
   flex-flow: column nowrap;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring__inner strong {
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 800;
   color: #f3e8ff;
   line-height: 1;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring__inner span {
-  font-size: 11.5px;
-  color: rgba(201, 169, 242, 0.85);
+  font-size: 12.5px;
+  color: rgba(201, 169, 242, 0.88);
 }
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col {
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-mid-col {
   display: flex;
   flex-flow: column nowrap;
-  align-items: center;
   justify-content: center;
-  gap: 8px;
-  text-align: center;
-}
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col .result-owl {
-  width: 118px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.5));
-}
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col .result-desc {
-  margin: 0;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(201, 169, 242, 0.28);
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: rgba(243, 232, 255, 0.94);
-}
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips-col {
-  display: flex;
-  flex-flow: column nowrap;
-  gap: 8px;
+  gap: 16px;
   min-width: 0;
 }
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips-col .restart {
-  width: 100%;
-  padding: 9px 18px;
-  border-radius: 999px;
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card {
+  background: transparent;
   border: none;
-  background: linear-gradient(135deg, #ede9fe 0%, #c4b5fd 100%);
-  color: #1e1238;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+  border-radius: 0;
+  padding: 4px 0;
 }
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(201, 169, 242, 0.22);
-  border-radius: 16px;
-  padding: 10px 14px;
-}
-body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips h2 {
-  font-size: 13.5px;
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card h2 {
+  font-size: 16px;
   margin: 0 0 6px 0;
   color: #f3e8ff;
+}
+body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card .result-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(243, 232, 255, 0.92);
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips ul {
   margin: 0;
   padding: 0;
   display: flex;
   flex-flow: column nowrap;
-  gap: 5px;
+  gap: 6px;
 }
 body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips ul li {
-  font-size: 11.5px;
-  line-height: 1.3;
+  font-size: 14px;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: flex-start;
@@ -5220,48 +5197,52 @@ body .home.enigma .journal-recap-card .recap-tags-wrap .recap-tags .recap-tag-pi
     text-align: center;
   }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result {
-    padding: 14px 16px;
-    gap: 8px;
+    padding: 12px 16px;
+    gap: 6px;
   }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header {
     padding-right: 42px;
   }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header h1 {
-    font-size: 17px;
-  }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-header .result-desc {
-    font-size: 10.5px;
-    max-width: 56%;
-    padding: 4px 10px;
+    font-size: 18px;
   }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-grid {
-    grid-template-columns: auto 0.85fr 1.3fr;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 16px;
+  }
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-left-col {
     gap: 10px;
   }
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-left-col .restart {
+    margin-top: 8px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+  }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring {
-    width: 88px;
-    height: 88px;
+    width: 100px;
+    height: 100px;
     padding: 7px;
   }
   body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring__inner strong {
-    font-size: 20px;
+    font-size: 22px;
   }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-center-col .result-owl {
-    width: 108px;
-  }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips {
-    padding: 8px 10px;
-  }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips h2 {
-    font-size: 12px;
-    margin-bottom: 4px;
-  }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips ul li {
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-ring__inner span {
     font-size: 10.5px;
   }
-  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-tips-col .restart {
-    padding: 7px 14px;
-    font-size: 12px;
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-mid-col {
+    gap: 12px;
+  }
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card {
+    padding: 2px 0;
+  }
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card h2 {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card .result-desc,
+  body .home .carousel-window .carousel-track .carousel-slide.carousel-slide--result .result-card ul li {
+    font-size: 12.5px;
+    line-height: 1.38;
   }
   body .home .today-sleep {
     flex-wrap: wrap;
